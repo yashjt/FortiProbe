@@ -1,0 +1,11 @@
+# Web framework (project was generated with Django 4.2.5)
+Django>=4.2.5,<5.0
+ 
+# MySQL driver (used via pymysql.install_as_MySQLdb() in backup/__init__.py)
+PyMySQL>=1.1.0
+cryptography>=41.0.0   # needed by PyMySQL for MySQL 8 sha256/caching_sha2 auth
+ 
+# HTTP requests and HTML parsing (used in monitorWeb views/scanner)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+ 

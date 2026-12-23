@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+/* Used by: login.html, registration.html, Admin_login.html
+   Same palette and font as style.css so the pages feel like one site. */
+
+:root {
+  --ink: #0e1b26;
+  --ink-soft: #162938;
+  --text: #1c2a36;
+  --text-muted: #5b6b78;
+  --card: #ffffff;
+  --field-border: #c9d3db;
+  --accent: #1f6fb2;          /* dark enough for text on white */
+  --accent-hover: #185a91;
+  --focus: #5cc8ff;
+  --danger: #c0392b;
+
+  --radius: 10px;
+  --font: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* "html body" outranks Bootstrap/w3.css, which load after this file */
+html body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--ink);   /* shows while the background image loads */
+  background-position: center;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* "body > .container" outranks the inline .container { width: 40% } rule,
+   which was too narrow on laptops and unusable on phones */
+body > .container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 36px 32px 28px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+body > .container h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+body > .container form {
+  margin-top: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+body > .container label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+body > .container input[type="text"],
+body > .container input[type="email"],
+body > .container input[type="password"] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: #f8fafb;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+body > .container input:hover {
+  border-color: #a9b7c2;
+}
+
+body > .container input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92, 200, 255, 0.35);
+}
+
+/* Only flags a field after the person has typed something wrong */
+body > .container input:not(:placeholder-shown):invalid {
+  border-color: var(--danger);
+}
+
+body > .container button {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+body > .container button:hover {
+  background: var(--accent-hover);
+}
+
+body > .container button:active {
+  transform: translateY(1px);
+}
+
+body > .container button:focus-visible,
+body > .container a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+body > .container p {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+body > .container a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body > .container a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Django form errors and messages, if you render them */
+.errorlist,
+.form-error {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  body > .container {
+    padding: 28px 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
