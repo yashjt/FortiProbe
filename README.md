@@ -34,8 +34,8 @@ A Django web app for monitoring websites and running basic security checks on th
 ## Project structure
 
 ```
-WebSiteSecurity/
-└── backup/                     Django project root (run commands from here)
+
+backup/                     Django project root (run commands from here)
     ├── manage.py
     ├── requirements.txt
     ├── backup/                 Project settings
@@ -58,8 +58,8 @@ WebSiteSecurity/
 ### 1. Clone the repository and create a virtual environment
 
 ```bash
-git clone https://github.com/yashjt/WebSiteSecurity.git
-cd WebSiteSecurity/backup
+git clone https://github.com/yashjt/FortiProbe.git
+cd backup
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
